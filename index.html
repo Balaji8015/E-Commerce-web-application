@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AlphaMart | Premium E-Commerce Experience</title>
+  <!-- Google Fonts: Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo" id="btn-logo">
+        <i class="fa-solid fa-square-nfi brand-icon"></i>
+        <span>AlphaMart</span>
+      </a>
+      
+      <nav class="nav-links">
+        <a href="#" class="nav-link active" id="link-shop"><i class="fa-solid fa-bag-shopping"></i> Shop</a>
+        <a href="#" class="nav-link" id="link-orders"><i class="fa-solid fa-clock-rotate-left"></i> My Orders</a>
+        <a href="#" class="nav-link" id="link-auth"><i class="fa-solid fa-user"></i> <span id="auth-label">Sign In</span></a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="cart-trigger" id="btn-cart-toggle">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span class="cart-badge" id="cart-badge-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="main-content">
+    
+    <!-- Toast notification -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- VIEW 1: SHOP (DEFAULT) -->
+    <section class="view-section active" id="view-shop">
+      <!-- Hero Banner -->
+      <div class="hero-banner">
+        <div class="hero-overlay"></div>
+        <div class="hero-text">
+          <span class="hero-tag">Summer Collection 2026</span>
+          <h1 class="hero-title">Experience Premium Tech &amp; Lifestyle</h1>
+          <p class="hero-subtitle">Curated with precision, crafted for performance, delivered to your door.</p>
+        </div>
+      </div>
+
+      <!-- Filters & Search -->
+      <div class="shop-filter-bar">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="input-search" placeholder="Search premium items...">
+        </div>
+        <div class="categories-wrapper">
+          <button class="filter-chip active" data-category="All">All Items</button>
+          <button class="filter-chip" data-category="Audio">Audio</button>
+          <button class="filter-chip" data-category="Peripherals">Peripherals</button>
+          <button class="filter-chip" data-category="Smartphones">Smartphones</button>
+          <button class="filter-chip" data-category="Footwear">Footwear</button>
+          <button class="filter-chip" data-category="Kitchen">Kitchen</button>
+          <button class="filter-chip" data-category="Fitness &amp; Outdoor">Outdoor</button>
+        </div>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="products-grid" id="products-grid">
+        <!-- Products will load dynamically -->
+        <div class="loading-spinner">
+          <i class="fa-solid fa-spinner fa-spin"></i> Loading curated catalog...
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: AUTHENTICATION -->
+    <section class="view-section" id="view-auth">
+      <div class="auth-card">
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="tab-login">Sign In</button>
+          <button class="auth-tab" id="tab-register">Sign Up</button>
+        </div>
+        
+        <!-- Login Form -->
+        <form class="auth-form active" id="form-login">
+          <h2>Welcome Back</h2>
+          <p class="form-desc">Sign in to complete purchases and track orders</p>
+          
+          <div class="form-group">
+            <label for="login-username">Username</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-user"></i>
+              <input type="text" id="login-username" required placeholder="Enter username">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-lock"></i>
+              <input type="password" id="login-password" required placeholder="Enter password">
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary auth-submit">Sign In</button>
+        </form>
+
+        <!-- Register Form -->
+        <form class="auth-form" id="form-register">
+          <h2>Create Account</h2>
+          <p class="form-desc">Join AlphaMart and start shopping premium goods</p>
+
+          <div class="form-group">
+            <label for="register-username">Username</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-user"></i>
+              <input type="text" id="register-username" required placeholder="Pick a username">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="register-email">Email Address</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-envelope"></i>
+              <input type="email" id="register-email" required placeholder="you@example.com">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="register-password">Password</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-lock"></i>
+              <input type="password" id="register-password" required placeholder="Minimum 6 characters">
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary auth-submit">Create Account</button>
+        </form>
+      </div>
+
+      <!-- Logged-in profile panel -->
+      <div class="profile-panel" id="panel-profile" style="display: none;">
+        <div class="profile-card">
+          <div class="profile-avatar">
+            <i class="fa-solid fa-user-tie"></i>
+          </div>
+          <h2 id="profile-username">User Profile</h2>
+          <p id="profile-email" class="profile-email-text">user@example.com</p>
+          <div class="profile-meta">
+            <span>Verified AlphaMart Member</span>
+          </div>
+          <button class="btn-danger" id="btn-logout"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: ORDERS -->
+    <section class="view-section" id="view-orders">
+      <div class="orders-container">
+        <div class="view-header">
+          <h1>Your Order History</h1>
+          <p>Review and track your purchased item logs</p>
+        </div>
+        
+        <div class="orders-list" id="orders-list">
+          <!-- Orders loaded dynamically -->
+          <div class="empty-state">
+            <i class="fa-solid fa-receipt"></i>
+            <h3>No orders found</h3>
+            <p>You haven't placed any orders yet. Go back to shop and grab some items!</p>
+            <button class="btn-primary" onclick="switchView('shop')">Explore Shop</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: CHECKOUT -->
+    <section class="view-section" id="view-checkout">
+      <div class="checkout-container">
+        <div class="checkout-form-side">
+          <h2>Shipping &amp; Delivery</h2>
+          <p>Please enter your physical shipping address to complete processing.</p>
+          
+          <form id="form-checkout">
+            <div class="form-group">
+              <label for="checkout-address">Delivery Address</label>
+              <textarea id="checkout-address" rows="4" required placeholder="Enter street address, building, apartment, city, zip code"></textarea>
+            </div>
+            
+            <div class="payment-method-box">
+              <h3>Payment Method</h3>
+              <div class="payment-option">
+                <i class="fa-regular fa-circle-dot"></i>
+                <div class="payment-details">
+                  <strong>Simulated Sandbox Checkout</strong>
+                  <span>Zero actual charge. Secure validation order.</span>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary checkout-btn-submit">
+              <i class="fa-solid fa-lock"></i> Place Order
+            </button>
+          </form>
+        </div>
+
+        <div class="checkout-summary-side">
+          <h2>Order Summary</h2>
+          <div class="checkout-summary-items" id="checkout-summary-items">
+            <!-- Items loaded dynamically -->
+          </div>
+          <div class="summary-divider"></div>
+          <div class="checkout-total-row">
+            <span>Grand Total</span>
+            <span class="total-price" id="checkout-summary-total">$0.00</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- CART SIDEBAR (SLIDE OUT DRAWER) -->
+  <div class="cart-drawer-overlay" id="cart-drawer-overlay"></div>
+  <aside class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <h2>Shopping Cart</h2>
+      <button class="btn-close-cart" id="btn-cart-close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    
+    <div class="cart-items-container" id="cart-items-list">
+      <!-- Cart items loaded dynamically -->
+    </div>
+    
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Subtotal</span>
+        <span class="cart-total-price" id="cart-subtotal">$0.00</span>
+      </div>
+      <p class="cart-shipping-notice">Shipping calculated at checkout</p>
+      <button class="btn-primary btn-checkout" id="btn-checkout-trigger">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- PRODUCT DETAIL MODAL -->
+  <div class="modal-overlay" id="product-modal">
+    <div class="modal-container">
+      <button class="modal-close" id="btn-modal-close"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-body" id="product-modal-body">
+        <!-- Loaded dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

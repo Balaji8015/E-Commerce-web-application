@@ -1,0 +1,50 @@
+To run a specific project, you must first navigate (cd) into its folder. Here is how to do it step-by-step:
+
+🛍️ To run Task 1 (E-commerce Store):
+In your command prompt, navigate to the first task folder:
+bash
+
+
+cd "Task1_Ecommerce_Store"
+Install dependencies:
+bash
+
+
+npm install
+Start the application:
+bash
+
+
+npm start
+💬 To run Task 2 (Social Media Platform):
+Navigate to the second task folder:
+bash
+
+
+cd "Task2_Social_Media_Platform"
+Install dependencies:
+bash
+
+
+npm install
+Start the application:
+bash
+
+
+npm start
+📋 To run Task 3 (Project Management Board):
+Navigate to the third task folder:
+bash
+
+
+cd "Task3_Project_Management_Tool"
+Install dependencies:
+bash
+
+
+npm install
+Start the application:
+bash
+
+
+npm start
